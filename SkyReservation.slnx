@@ -4,7 +4,19 @@
     <File Path="ProjectDetails.txt" />
     <File Path="SkyReservation.WebAPI/FR&amp;NFR-FlyReservation.docx" />
   </Folder>
-  <Project Path="SkyReservation.AppHost/SkyReservation.AppHost.csproj" />
-  <Project Path="SkyReservation.ServiceDefaults/SkyReservation.ServiceDefaults.csproj" />
-  <Project Path="SkyReservation.WebAPI/SkyReservation.WebAPI.csproj" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/Application/">
+    <Project Path="UserManagmentInfra/UserManagmentApp.csproj" Id="99e6efce-7c11-4891-a9d0-f34c659fa574" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="UserManagment/UserManagment.csproj" Id="26c91ff3-ffc8-4e2d-a569-97fd02207e13" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="UserManagemntApp/UserManagemntInfra.csproj" Id="6fab02ea-528a-4729-a782-681e6bbf22db" />
+  </Folder>
+  <Folder Name="/src/Persentaion/">
+    <Project Path="SkyReservation.AppHost/SkyReservation.AppHost.csproj" />
+    <Project Path="SkyReservation.ServiceDefaults/SkyReservation.ServiceDefaults.csproj" />
+    <Project Path="SkyReservation.WebAPI/SkyReservation.WebAPI.csproj" />
+  </Folder>
 </Solution>

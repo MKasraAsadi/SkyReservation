@@ -35,12 +35,25 @@ builder.Services.AddApiVersioning(options =>
     options.SubstituteApiVersionInUrl = true;
 });
 #endregion
-
+builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>("Database");
 builder.Services.AddScoped<IUserService,UserService>();
+
+#region CORS
+var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: MyAllowSpecificOrigins,
+                      policy =>
+                      {
+                          //policy.WithOrigins("http://example.com",
+                          //                    "http://www.contoso.com");
+                          policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+                      });
+});
+#endregion
 var connectionString =
-    builder.Configuration.GetConnectionString("ConnectionStrings")
-        ?? throw new InvalidOperationException("Connection string"
-        + "'DefaultConnection' not found.");
+    builder.Configuration.GetConnectionString("skyReservation")
+        ?? throw new InvalidOperationException("Connection string Snot found.");
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString), ServiceLifetime.Scoped);
 var app = builder.Build();
 
@@ -61,5 +74,5 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
-
+app.MapHealthChecks("/healthz");
 app.Run();

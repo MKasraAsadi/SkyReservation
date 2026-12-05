@@ -2,9 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UserManagmentInfra.Contract;
 
 namespace SkyReservation.WebAPI.Interface;
-public interface IUserService
+public interface IUserService: ICostomService<AddUserResponse>
 {
     Task<AddUserResponse> AddUser(AddUserRequest item);
     Task<AddUserResponse> GetUser(int itemID);

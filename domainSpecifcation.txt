@@ -41,3 +41,14 @@ Data Retantion : هرچیزی لایف سایکل داره توی برنامه
 inconsistency تحقیق گردد که راجب پروژه فعلی درباره اش نوشته شود 
 
 Git Flow چیست ؟ 
+
+چجوری میتونیم بفهمیم که سرویس های ما حالشون خوب هست یا نه ؟ 
+	-Healthy بودن رو چک می کنیم
+	زمانی می گوییم برنامه ما Healthy هست که هم SQL Server هم RabbitMQ هم Redis ما Healthy باشند
+
+	Healty
+		- Readiness 
+		-Liveiness
+
+Result Pattern 
+	-یک فولدر درست می کنیم به نام Warrper یعنی دربرگیرنده

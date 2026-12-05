@@ -1,4 +1,5 @@
-﻿namespace SkyReservation.WebAPI.Models;
+﻿namespace SkyReservation.UserManagment.Entities;
+
 public class Airport
 {
     public string EnglishName { get; set; }
